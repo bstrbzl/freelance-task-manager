@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum OrderStatus {
+  NEW
+  IN_PROGRESS
+  COMPLETED
+  PAID
+}
+
+model User {
+  id                Int       @id @default(autoincrement())
+  name              String
+  email             String    @unique
+  password          String
+  role              Role      @default(STUDENT)
+  emailVerifiedAt   DateTime?
+  emailVerifyCodeHash     String?
+  emailVerifyCodeExpiry   DateTime?
+  emailVerifyCodeAttempts Int      @default(0)
+  createdAt         DateTime  @default(now())
+
+  clients   Client[]
+  orders    Order[]
+}
+
+model Client {
+  id        Int      @id @default(autoincrement())
+  name      String
+  contact   String?
+  telegram  String?
+  instagram String?
+  rating    Int      @default(5)
+  notes     String?
+  createdAt DateTime @default(now())
+
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders    Order[]
+  reviews   ClientReview[]
+}
+
+model Order {
+  id          Int         @id @default(autoincrement())
+  title       String
+  price       Float
+  deadline    DateTime
+  status      OrderStatus @default(NEW)
+  description String?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  userId      Int
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  clientId    Int
+  client      Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  tasks       TaskItem[]
+  review      ClientReview?
+}
+
+model TaskItem {
+  id        Int      @id @default(autoincrement())
+  title     String
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  orderId   Int
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model ClientReview {
+  id            Int      @id @default(autoincrement())
+  paysOnTime    Int
+  clarity       Int
+  revisions     Int
+  communication Int
+  comment       String?
+  createdAt     DateTime @default(now())
+
+  orderId       Int      @unique
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  clientId      Int
+  client        Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+}

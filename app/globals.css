@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f6fb;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 34rem),
+    radial-gradient(circle at top right, rgba(14, 165, 233, 0.13), transparent 32rem),
+    var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  letter-spacing: -0.01em;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 outline-none shadow-sm transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100;
+}
+
+.label {
+  @apply mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500;
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm backdrop-blur;
+}
+
+.btn-primary {
+  @apply rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 active:translate-y-px;
+}
+
+.btn-secondary {
+  @apply rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 active:translate-y-px;
+}
+
+.badge {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide;
+}
+
+.status-NEW {
+  @apply bg-slate-100 text-slate-700;
+}
+
+.status-IN_PROGRESS {
+  @apply bg-blue-100 text-blue-700;
+}
+
+.status-COMPLETED {
+  @apply bg-emerald-100 text-emerald-700;
+}
+
+.status-PAID {
+  @apply bg-violet-100 text-violet-700;
+}
